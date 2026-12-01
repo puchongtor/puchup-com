@@ -246,7 +246,7 @@ export function HomeFallback() {
               <p className="eyebrow text-[11px] uppercase text-aamber">Showcase</p>
               <h2 className="mt-3 text-3xl font-bold tracking-tight md:text-4xl">งานที่เปิดใช้แล้ว</h2>
               <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-base/65">
-                เว็บไซต์ที่ลูกค้าเปิดให้บริการและใช้งานจริง
+                เว็บไซต์ที่เปิดให้ใช้งานจริง พร้อมตัวอย่างระบบเพิ่มเติมใน Showcase
               </p>
             </div>
             <Link

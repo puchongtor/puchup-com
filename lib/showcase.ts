@@ -3,7 +3,7 @@ import { realWorks } from "@/lib/works";
 /**
  * Showcase hub registry — add cases here over time.
  * - concept: product/system demos for prospects
- * - live: launched client sites
+ * - live: launched websites
  */
 
 export type ShowcaseKind = "concept" | "live";
@@ -130,6 +130,6 @@ export const showcaseHub = {
   qualityHref: "/showcase/results/",
   conceptHeading: "ตัวอย่างระบบ",
   conceptNote: "ดูได้ว่าลูกค้าจะใช้งานอย่างไร ก่อนตัดสินใจว่าแนวทางไหนเหมาะกับธุรกิจคุณ",
-  liveHeading: "เว็บที่เปิดให้ลูกค้าใช้แล้ว",
-  liveNote: "ผลงานที่ส่งมอบและออนไลน์กับธุรกิจจริง",
+  liveHeading: "เว็บที่เปิดใช้งานจริง",
+  liveNote: "ผลงานของ PuchUp ที่เปิดให้เข้าชมแล้ว",
 } as const;

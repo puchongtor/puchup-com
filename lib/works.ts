@@ -10,7 +10,7 @@ export type RealWork = {
   productLink?: { href: string; label: string };
 };
 
-/** Live client sites only — demos stay elsewhere until ready to merge */
+/** Portfolio of launched websites */
 export const realWorks: RealWork[] = [
   {
     id: "baandental",
@@ -71,5 +71,16 @@ export const realWorks: RealWork[] = [
     focus: ["Hero ภาพจริง", "จองห้องพัก", "ห้อง / กิจกรรม", "ติดต่อ Line"],
     image: "/images/works/rabiangprai.png",
     productLink: { href: "/ProjectONE/", label: "แนวเว็บธุรกิจ" },
+  },
+  {
+    id: "workout-puchup",
+    name: "Workout by PuchUp",
+    nameTh: "อุปกรณ์ออกกำลังกายและคู่มือเลือกซื้อ",
+    url: "https://workout.puchup.com/",
+    category: "Content · Product Guides",
+    summary:
+      "รวมอุปกรณ์ออกกำลังกายตามประเภทการฝึก พร้อมคู่มือเลือกดัมเบล ยางยืด เสื่อ และอุปกรณ์จัดโฮมยิม",
+    focus: ["อุปกรณ์ออกกำลังกาย", "คู่มือเลือกซื้อ", "เปรียบเทียบอุปกรณ์", "โปรแกรมออกกำลังกาย"],
+    image: "/images/works/workout-puchup.webp",
   },
 ];
