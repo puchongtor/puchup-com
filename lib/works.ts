@@ -83,4 +83,15 @@ export const realWorks: RealWork[] = [
     focus: ["อุปกรณ์ออกกำลังกาย", "คู่มือเลือกซื้อ", "เปรียบเทียบอุปกรณ์", "โปรแกรมออกกำลังกาย"],
     image: "/images/works/workout-puchup.webp",
   },
+  {
+    id: "promaeyudee",
+    name: "พ่อแม่อยู่ดี",
+    nameTh: "คู่มือดูแลผู้สูงอายุและเลือกอุปกรณ์สำหรับครอบครัว",
+    url: "https://promaeyudee.puchup.com/",
+    category: "Content · Product Guides",
+    summary:
+      "รวมบทความดูแลพ่อแม่ที่บ้าน วิธีจัดบ้านให้เดินสะดวก และข้อมูลเปรียบเทียบอุปกรณ์ตามพื้นที่และการใช้งาน",
+    focus: ["คู่มือดูแลผู้สูงอายุ", "การจัดบ้าน", "เปรียบเทียบอุปกรณ์", "แคตตาล็อกสินค้า"],
+    image: "/images/works/promaeyudee.webp",
+  },
 ];
