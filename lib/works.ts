@@ -94,4 +94,15 @@ export const realWorks: RealWork[] = [
     focus: ["คู่มือดูแลผู้สูงอายุ", "การจัดบ้าน", "เปรียบเทียบอุปกรณ์", "แคตตาล็อกสินค้า"],
     image: "/images/works/promaeyudee.webp",
   },
+  {
+    id: "ganesora",
+    name: "GANESORA",
+    nameTh: "เรื่องราว ความเชื่อ และศิลปะแห่งพระพิฆเนศ",
+    url: "https://ganesora.com/",
+    category: "Content · Arts & Culture",
+    summary:
+      "เว็บไซต์รวบรวมตำนานและปางของพระพิฆเนศ บทความว่าด้วยศิลปะและธรรมเนียมสักการะ พร้อมปฏิทินวันสำคัญและเรื่องราวเทวสถาน",
+    focus: ["ตำนานและปาง", "ศิลปะ", "ปฏิทินวันสำคัญ", "เทวสถาน"],
+    image: "/images/works/ganesora.webp",
+  },
 ];
