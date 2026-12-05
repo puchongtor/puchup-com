@@ -81,7 +81,7 @@ export const realWorks: RealWork[] = [
     summary:
       "รวมอุปกรณ์ออกกำลังกายตามประเภทการฝึก พร้อมคู่มือเลือกดัมเบล ยางยืด เสื่อ และอุปกรณ์จัดโฮมยิม",
     focus: ["อุปกรณ์ออกกำลังกาย", "คู่มือเลือกซื้อ", "เปรียบเทียบอุปกรณ์", "โปรแกรมออกกำลังกาย"],
-    image: "/images/works/workout-puchup.webp",
+    image: "/images/works/workout-puchup-homepage.webp",
   },
   {
     id: "promaeyudee",
@@ -92,7 +92,7 @@ export const realWorks: RealWork[] = [
     summary:
       "รวมบทความดูแลพ่อแม่ที่บ้าน วิธีจัดบ้านให้เดินสะดวก และข้อมูลเปรียบเทียบอุปกรณ์ตามพื้นที่และการใช้งาน",
     focus: ["คู่มือดูแลผู้สูงอายุ", "การจัดบ้าน", "เปรียบเทียบอุปกรณ์", "แคตตาล็อกสินค้า"],
-    image: "/images/works/promaeyudee.webp",
+    image: "/images/works/promaeyudee-homepage.webp",
   },
   {
     id: "ganesora",
@@ -103,6 +103,6 @@ export const realWorks: RealWork[] = [
     summary:
       "เว็บไซต์รวบรวมตำนานและปางของพระพิฆเนศ บทความว่าด้วยศิลปะและธรรมเนียมสักการะ พร้อมปฏิทินวันสำคัญและเรื่องราวเทวสถาน",
     focus: ["ตำนานและปาง", "ศิลปะ", "ปฏิทินวันสำคัญ", "เทวสถาน"],
-    image: "/images/works/ganesora.webp",
+    image: "/images/works/ganesora-homepage.webp",
   },
 ];
