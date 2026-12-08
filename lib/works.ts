@@ -43,7 +43,7 @@ export const realWorks: RealWork[] = [
     url: "https://www.advancepro-th.com/",
     category: "Corporate · B2B Catalog",
     summary:
-      "เว็บบริษัทอุตสาหกรรมเต็มระบบ ค้นหาสินค้า แคตตาล็อกแบรนด์ บริการซ่อมสร้าง และช่องทางติดต่อปิดการขาย",
+      "เว็บบริษัทอุตสาหกรรมสำหรับค้นหาอะไหล่ ดูแคตตาล็อกและบริการซ่อมสร้าง พร้อมส่งรหัสหรือรูปป้ายเครื่องทาง LINE เพื่อขอใบเสนอราคา",
     focus: ["โครงสร้างหลายหน้า", "แคตตาล็อกสินค้า", "SEO ธุรกิจ B2B", "LINE / โทร"],
     image: "/images/works/advancepro.png",
     productLink: { href: "/corporate/", label: "แนว Corporate Site" },

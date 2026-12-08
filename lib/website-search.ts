@@ -1,34 +1,20 @@
-export const websiteFormats = {
-  local: "เว็บหน้าร้าน",
-  corporate: "เว็บบริษัท",
-  catalog: "เว็บแคตตาล็อก",
-  content: "เว็บบทความ",
-} as const;
-
-export type WebsiteFormat = keyof typeof websiteFormats;
+import { websiteCategories, websiteGoals, type WebsiteCategory, type WebsiteGoal } from "@/lib/website-search-options";
 
 export type WebsiteExample = {
   title: string;
   description: string;
   image: string;
   href: string;
-  format: WebsiteFormat;
+  category: WebsiteCategory;
+  goals: WebsiteGoal[];
   live?: boolean;
   keywords: string[];
 };
 
+export type WebsiteSearchFilters = { category?: WebsiteCategory; goal?: WebsiteGoal };
+
 const segmenter = new Intl.Segmenter("th", { granularity: "word" });
-const stopWords = new Set(["รับ", "ทำ", "เว็บ", "เว็บไซต์", "เกี่ยวกับ", "สำหรับ", "อยาก", "ได้", "แบบ", "ของ", "ที่", "the", "for", "a", "website"]);
-const relatedTerms = [
-  ["ร้านอาหาร", "ร้านกาแฟ", "คาเฟ่", "เมนู", "ร้านค้า", "หน้าร้าน"],
-  ["คลินิก", "ทันตกรรม", "หมอฟัน", "สุขภาพ", "นัดหมาย", "จองคิว"],
-  ["รีสอร์ท", "โฮมสเตย์", "ที่พัก", "โรงแรม", "จองห้องพัก"],
-  ["ฟิตเนส", "ออกกำลังกาย", "โยคะ", "พิลาทิส", "จองคลาส"],
-  ["รถเครน", "เครื่องจักร", "โรงงาน", "อุตสาหกรรม", "อะไหล่", "ขนย้าย"],
-  ["ก่อสร้าง", "รับเหมา", "รับสร้างบ้าน", "รีโนเวต", "ต่อเติม", "งานระบบ"],
-  ["ขายของ", "ขายออนไลน์", "สินค้า", "แคตตาล็อก", "แชทแนะนำสินค้า"],
-  ["บทความ", "สื่อออนไลน์", "สารานุกรม", "คู่มือ", "เว็บความรู้"],
-];
+const stopWords = new Set(["รับ", "ทำ", "เว็บ", "เว็บไซต์", "เกี่ยวกับ", "สำหรับ", "อยาก", "ได้", "แบบ", "ของ", "ที่", "ร้าน", "งาน", "the", "for", "a", "website"]);
 
 function normalize(value: string) {
   return value.toLowerCase().normalize("NFC").replace(/[^\p{L}\p{N}\p{M}]+/gu, "");
@@ -36,8 +22,8 @@ function normalize(value: string) {
 
 function words(value: string) {
   return [...segmenter.segment(value.toLowerCase().normalize("NFC"))]
-    .filter(({ isWordLike, segment }) => isWordLike && segment.length >= 2 && !stopWords.has(segment))
-    .map(({ segment }) => segment);
+    .map(({ segment, isWordLike }) => isWordLike && segment.length >= 2 && !stopWords.has(segment) ? normalize(segment) : "")
+    .filter(Boolean);
 }
 
 function oneEditApart(first: string, second: string) {
@@ -55,29 +41,58 @@ function oneEditApart(first: string, second: string) {
       shorter.slice(mismatch + 2) === longer.slice(mismatch + 2));
 }
 
-export function searchWebsites(examples: WebsiteExample[], query: string) {
-  const phrase = normalize(query);
-  if (!phrase) return { matches: examples, kind: "browse" } as const;
+const categoryTerms = (Object.keys(websiteCategories) as WebsiteCategory[]).flatMap(category => {
+  const { label, terms } = websiteCategories[category];
+  return [label, ...terms].map(term => ({ category, term: normalize(term) }));
+}).sort((a, b) => b.term.length - a.term.length);
 
-  const terms = [...new Set(words(query))];
-  const associations = relatedTerms.find(group => group.some(term => phrase.includes(normalize(term)))) ?? [];
-  const results = examples.map(example => {
-    const primary = [example.title, ...example.keywords, websiteFormats[example.format]];
-    const indexed = primary.map(normalize);
-    const exact = indexed.includes(phrase) ? 20 : indexed.some(field => field.includes(phrase)) ? 10 : 0;
-    const partial = terms.filter(term => indexed.some(field => field.includes(term))).length;
+const goalTerms = (Object.keys(websiteGoals) as WebsiteGoal[]).flatMap(goal => {
+  const { label, terms } = websiteGoals[goal];
+  return [label, ...terms].map(term => ({ goal, term: normalize(term) }));
+}).sort((a, b) => b.term.length - a.term.length);
 
-    const candidates = [...new Set(primary.flatMap(words))];
-    const typo = terms.filter(term => term.length >= 4 && candidates.some(word => oneEditApart(term, word))).length;
-    const related = associations.filter(term => indexed.some(field => field.includes(normalize(term)))).length;
-    return { example, exact, similar: partial * 6 + typo * 3 + related };
+export function searchWebsites(examples: WebsiteExample[], query: string, filters: WebsiteSearchFilters = {}) {
+  const cleanQuery = query.toLowerCase().normalize("NFC")
+    .replace(/^(?:อยากทำเว็บ(?:ไซต์)?|อยากได้เว็บ(?:ไซต์)?|รับทำเว็บ(?:ไซต์)?|ทำเว็บ(?:ไซต์)?|website for)\s*/u, "");
+  const phrase = normalize(cleanQuery);
+  const typedGoal = goalTerms.find(entry => phrase.includes(entry.term));
+  const text = typedGoal ? phrase.replace(typedGoal.term, "") : phrase;
+  const categoryByLabel = (Object.keys(websiteCategories) as WebsiteCategory[])
+    .find(category => normalize(websiteCategories[category].label) === text);
+  const exactCategory = categoryTerms.find(entry => entry.term === text);
+  const relatedCategory = categoryTerms.find(entry => text.includes(entry.term));
+  const pool = examples.filter(example =>
+    (!filters.category || example.category === filters.category) &&
+    (!filters.goal || example.goals.includes(filters.goal)) &&
+    (!typedGoal || example.goals.includes(typedGoal.goal)) &&
+    (!exactCategory || example.category === exactCategory.category),
+  );
+
+  if (!text || categoryByLabel) {
+    return { matches: pool, kind: phrase || filters.category || filters.goal ? "exact" : "browse" } as const;
+  }
+
+  const terms = [...new Set(words(text))];
+  const ranked = pool.map(example => {
+    const fields = [example.title, ...example.keywords].map(normalize);
+    const exact = fields.includes(text) ? 2 : fields.some(field => field.includes(text)) ? 1 : 0;
+    const matchingTerms = terms.filter(term => fields.some(field => field.includes(term))).length;
+    const typo = text.length >= 4 && [example.title, ...example.keywords].flatMap(value => [normalize(value), ...words(value)])
+      .some(candidate => oneEditApart(text, candidate));
+    return { example, exact, matchingTerms, typo };
   });
-  const exact = results.filter(result => result.exact > 0)
-    .sort((a, b) => b.exact - a.exact || Number(Boolean(b.example.live)) - Number(Boolean(a.example.live)) || b.similar - a.similar);
-  if (exact.length) return { matches: exact.map(result => result.example), kind: "exact" } as const;
 
-  const similar = results.filter(result => result.similar > 0).sort((a, b) => b.similar - a.similar);
-  return similar.length
-    ? { matches: similar.map(result => result.example), kind: "similar" } as const
-    : { matches: examples.slice(0, 6), kind: "suggested" } as const;
+  const exact = ranked.filter(row => row.exact > 0)
+    .sort((a, b) => b.exact - a.exact || Number(Boolean(b.example.live)) - Number(Boolean(a.example.live)));
+  if (exact.length) return { matches: exact.map(row => row.example), kind: "exact" } as const;
+
+  const nearby = ranked.filter(row =>
+    (!relatedCategory || row.example.category === relatedCategory.category) &&
+    (row.typo || (terms.length > 1 && row.matchingTerms >= Math.ceil(terms.length * 0.6))),
+  ).sort((a, b) => b.matchingTerms - a.matchingTerms || Number(b.typo) - Number(a.typo));
+  if (nearby.length) return { matches: nearby.map(row => row.example), kind: "similar" } as const;
+
+  const categoryFallback = relatedCategory ?? categoryTerms.find(entry => text.length >= 4 && oneEditApart(text, entry.term));
+  const matches = categoryFallback ? pool.filter(example => example.category === categoryFallback.category) : [];
+  return { matches, kind: matches.length ? "similar" : "none" } as const;
 }

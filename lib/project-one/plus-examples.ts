@@ -34,4 +34,11 @@ export const featuredPlusExamples = [
     image: "/axle-bay-auto/assets/hero.webp",
     href: "/axle-bay-auto/",
   },
+  {
+    name: "Arin Legal Studio",
+    type: "เว็บไซต์ทนายความ",
+    description: "รู้จักทนายอรินท์ ดูบริการและสำนักงาน อ่านคู่มือ และทดลองวางแผนปรึกษา",
+    image: "/arin-legal/assets/portrait.webp",
+    href: "/arin-legal/",
+  },
 ] as const;

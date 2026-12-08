@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { brandAssets } from "./Logo";
-import { navLinks, site, type NavLink } from "@/lib/site";
+import { navLinks, type NavLink } from "@/lib/site";
 
 function DesktopNavItem({ link }: { link: NavLink }) {
   const [open, setOpen] = useState(false);
@@ -108,12 +108,6 @@ export function SiteHeader() {
             <DesktopNavItem key={link.href + link.label} link={link} />
           ))}
         </nav>
-        <Link
-          href="/contact/"
-          className="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-navy px-4 py-2.5 text-[13.5px] font-semibold text-base transition-opacity hover:opacity-90 sm:inline-flex"
-        >
-          {site.cta.primary}
-        </Link>
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
@@ -190,13 +184,6 @@ export function SiteHeader() {
               </Link>
             ),
           )}
-          <Link
-            href="/contact/"
-            className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-navy px-4 py-3 text-[14px] font-semibold text-base"
-            onClick={() => setOpen(false)}
-          >
-            {site.cta.primary}
-          </Link>
         </div>
       ) : null}
     </header>
