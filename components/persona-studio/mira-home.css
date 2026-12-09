@@ -1,0 +1,225 @@
+.psStudio[data-studio="mira-live"] {
+  --mira-black: #171312;
+  --mira-ivory: #f7efe3;
+  --mira-gold: #ebc184;
+  background: var(--mira-black);
+  font-family: var(--mira-body), "Leelawadee UI", Tahoma, sans-serif;
+}
+.psStudio[data-studio="mira-live"] :is(h2, h3) {
+  font-family: inherit;
+  font-weight: 700;
+}
+.psStudio[data-studio="mira-live"] :is(h1, .miraHome h2, .psSection > h2) {
+  font-family: var(--ps-serif), "Leelawadee UI", Tahoma, serif;
+  font-weight: 400;
+}
+.psStudio[data-studio="mira-live"] .psHeader {
+  background: var(--mira-black);
+  color: var(--mira-ivory);
+  border-color: #42362e;
+}
+.psStudio[data-studio="mira-live"] .psHeader .psOutline { border-color: #89725a; }
+.psStudio[data-studio="mira-live"] .psHeader .psOutline:hover { background: #443226; }
+.psStudio[data-studio="mira-live"] .psBrand > span { color: var(--mira-gold); border-color: #89725a; }
+.psStudio[data-studio="mira-live"] .psInside {
+  --ink: #f7efe3;
+  --muted: #e1d2c5;
+  --accent: #ebc184;
+  --line: #634c3e;
+  --card: #271e1a;
+  --wash: #30211e;
+  color: var(--ink);
+}
+.psStudio[data-studio="mira-live"] .psInside .psButton {
+  background: var(--accent);
+  color: #211813;
+}
+.psStudio[data-studio="mira-live"] .psInside .psCrumb a:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.miraHome { color: var(--mira-ivory); }
+.miraFrame { width: min(100% - 88px, 1260px); margin-inline: auto; }
+.miraOpening {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(550px, 75svh, 800px);
+  display: grid;
+  align-items: center;
+  background: #2a1d16;
+}
+.miraOpening > img { z-index: -2; object-fit: cover; object-position: 58% 40%; }
+.miraOpening::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #120f0efb 0%, #160f0fda 26%, #1a111183 48%, #180e0e10 79%),
+    linear-gradient(0deg, #161111b3, transparent 30%);
+}
+.miraOpeningContent { padding-block: 64px; }
+.miraLabel { color: var(--mira-gold); font-size: .88rem; font-weight: 650; line-height: 1.45; }
+.psStudio[data-studio="mira-live"] .miraOpening h1 {
+  margin-block: 20px;
+  font: 400 clamp(6rem, 15vw, 13rem)/.72 Georgia, serif;
+  letter-spacing: -.04em;
+}
+.miraOpening h1 span {
+  display: block;
+  margin-top: 22px;
+  color: var(--mira-gold);
+  font-size: .34em;
+  font-style: italic;
+  letter-spacing: -.045em;
+  line-height: 1;
+}
+.miraOpeningLine { font-size: clamp(1.2rem, 2.6vw, 2rem); font-weight: 700; line-height: 1.48; }
+.miraOpeningDetail { max-width: 390px; margin-top: 6px; color: #e2d5c8; line-height: 1.65; }
+.miraActions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.miraButton, .miraLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  font-weight: 650;
+}
+.miraButton { min-height: 46px; padding: 10px 15px; border: 1px solid var(--mira-gold); background: var(--mira-gold); color: #211813; }
+.miraButton:hover { background: #ffe0ad; }
+.miraButtonQuiet { background: #1e141476; color: var(--mira-ivory); border-color: #ad9379; }
+.miraButtonQuiet:hover { background: #3c2d26; }
+.miraButton svg, .miraLink svg { flex: none; }
+.miraPortraitNote { position: absolute; bottom: 13px; right: max(22px, calc((100% - 1260px)/2)); font-size: .8rem; color: #efe0d1; }
+.miraSection { padding-block: clamp(42px, 7vw, 92px); }
+.miraSectionHead { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: end; justify-content: space-between; margin-bottom: 24px; }
+.miraHome h2 { font-size: clamp(1.75rem, 4.65vw, 3.45rem); line-height: 1.28; }
+.miraSectionHead h2 { margin-top: 9px; }
+.miraLink { min-height: 44px; color: var(--mira-gold); }
+.miraLink:hover { text-decoration: underline; text-underline-offset: .25em; }
+.miraWorks { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; }
+.miraWorks > li:first-child { grid-row: span 2; }
+.miraWorks a { display: flex; position: relative; isolation: isolate; align-items: end; min-height: 236px; height: 100%; overflow: hidden; background: #3a2a24; }
+.miraWorks a > img { object-fit: cover; z-index: -2; transition: transform .4s ease; }
+.miraWorks a:hover > img { transform: scale(1.04); }
+.miraWorks a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg,#130c0cf7, #1d121271 44%, transparent 79%); }
+.miraWorkCopy { padding: clamp(15px, 3vw, 31px); max-width: 95%; margin-right: 19px; }
+.miraWorkCopy h3 { font-size: clamp(1.1rem, 2.8vw, 2rem); line-height: 1.35; margin-block: 5px; }
+.miraWorks > li:first-child h3 { font-size: clamp(1.4rem, 3.8vw, 2.8rem); }
+.miraWorkCopy p:last-child { color: #e9dacf; font-size: .92rem; }
+.miraWorkArrow { position: absolute; top: 13px; right: 13px; color: #fff6e9; background: #231818b3; box-sizing: content-box; padding: 8px; border: 1px solid #fff4e55e; border-radius: 50%; }
+.miraSet { background: #f0e3d2; color: #2d211b; }
+.miraSetInner { display: grid; grid-template-columns: 1.12fr 1fr; gap: clamp(24px, 6vw, 78px); align-items: center; padding-block: clamp(34px, 6vw, 76px); }
+.miraSet img { width: 100%; height: auto; aspect-ratio: 1.1; object-fit: cover; object-position: 48% center; }
+.miraSet figcaption { margin-top: 7px; font-size: .83rem; color: #6d5749; }
+.miraSet .miraLink { color: #754522; margin-top: 8px; }
+.miraFormats { margin-top: 17px; border-top: 1px solid #bda993; }
+.miraFormats a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 2px; border-bottom: 1px solid #bda993; }
+.miraFormats a:hover { color: #754522; }
+.miraFormats strong, .miraFormats small { display: block; }
+.miraFormats small { color: #6d5749; }
+.miraSampleSet { border-bottom: 1px solid #554337; }
+.miraSampleSet ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.miraSampleSet li { border-top: 1px solid #89725a; padding-top: 15px; }
+.miraSampleSet h3 { margin-block: 5px; font-size: clamp(1.15rem, 2vw, 1.5rem); }
+.miraSampleSet li p:last-child { color: #e2d5c8; line-height: 1.65; }
+.miraEditorial { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; align-items: center; }
+.miraEditorial p, .miraClosing p { max-width: 480px; margin-top: 11px; color: #e2d5c8; line-height: 1.7; }
+.miraEditorial li { border-top: 1px solid #554337; }
+.miraEditorial li:last-child { border-bottom: 1px solid #554337; }
+.miraEditorial li a { display: grid; grid-template-columns: 90px 1fr auto; gap: 12px; align-items: center; min-height: 78px; padding-block: 9px; }
+.miraEditorial img { aspect-ratio: 3/2; width: 100%; object-fit: cover; }
+.miraEditorial small { display: block; color: var(--mira-gold); }
+.miraEditorial a:hover strong { text-decoration: underline; }
+.miraClosing { border-top: 1px solid #594235; background: #301f1d; }
+.miraClosing .miraFrame { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: end; padding-block: clamp(35px, 6vw, 74px); }
+.miraClosing .miraButton { margin-top: 18px; }
+.miraArtistTeaser, .miraBioOpening {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 6vw, 85px);
+}
+.miraArtistTeaser { border-bottom: 1px solid #554337; }
+.miraArtistTeaser img { width: 100%; height: auto; }
+.miraArtistTeaser p:not(.miraLabel), .miraBioOpening p:not(.miraLabel, .miraBioRoman, .miraBioLead) {
+  color: #e2d5c8;
+  line-height: 1.75;
+  margin-block: 13px;
+}
+.miraArtistTeaser h2 { margin-top: 8px; }
+.miraBioOpening { padding-block: clamp(36px, 7vw, 89px); }
+.miraBioOpening h1 { font-size: clamp(2.8rem, 7vw, 6.25rem); line-height: 1.18; margin-top: 13px; }
+.miraBioRoman { color: var(--mira-gold); font: italic clamp(1.45rem, 3.8vw, 3.1rem)/1.2 Georgia, serif; margin-top: 5px; }
+.miraBioLead { font-size: clamp(1.13rem, 2vw, 1.45rem); line-height: 1.58; margin-top: 23px; }
+.miraBioOpening figure { position: relative; isolation: isolate; min-height: 420px; background: #35251e; }
+.miraBioOpening figure img { object-fit: cover; object-position: 62% 38%; }
+.miraBioOpening figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  background: linear-gradient(transparent, #170f0ee8);
+  padding: 24px 14px 10px;
+  font-size: .86rem;
+}
+.miraBioJourney { background: #30211e; border-block: 1px solid #594136; }
+.miraBioJourney .miraFrame {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: clamp(22px, 5vw, 72px);
+  padding-block: clamp(36px, 6vw, 74px);
+}
+.miraBioJourney h2 { margin-top: 9px; }
+.miraBioJourney p:not(.miraLabel) { margin-top: 10px; line-height: 1.75; color: #e2d5c8; }
+.miraBioJourney li { padding: 0 0 22px 17px; border-left: 1px solid #be976a; }
+.miraBioJourney li:last-child { padding-bottom: 0; }
+.miraBioJourney h3, .miraDisciplines h3 { font-size: clamp(1.12rem, 2.5vw, 1.55rem); }
+.miraDisciplines { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.miraDisciplines a { display: block; height: 100%; padding-bottom: 12px; border-bottom: 1px solid #594136; }
+.miraDisciplines img { width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; }
+.miraDisciplines a > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-block: 10px 5px; }
+.miraDisciplines svg { color: var(--mira-gold); flex: none; }
+.miraDisciplines p { color: #e2d5c8; line-height: 1.65; }
+.miraDisciplines a:hover h3 { color: var(--mira-gold); }
+.miraArtistTeaser .miraLink { margin-right: 18px; }
+.miraAwardGroup + .miraAwardGroup { margin-top: 40px; }
+.miraAwardGroup > h2 { margin-bottom: 16px; }
+.miraAwardGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.miraAwardGrid li { background: #271e1a; border: 1px solid #634c3e; scroll-margin-top: 1rem; }
+.miraAwardGrid li:target { outline: 2px solid var(--mira-gold); outline-offset: 4px; }
+.miraAwardImage { display: block; position: relative; overflow: hidden; }
+.miraAwardImage img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: contain; background: #211915; }
+.miraAwardImage svg { position: absolute; right: 8px; top: 8px; padding: 5px; box-sizing: content-box; color: #fff; background: #1b1511dc; }
+.miraAwardImage:hover svg { background: #704c33; }
+.miraAwardCopy { padding: 11px 12px 12px; }
+.miraAwardCopy h3 { margin-block: 5px; line-height: 1.4; font-size: 1.1rem; }
+.miraAwardCopy p:not(.miraLabel) { color: #e1d2c5; font-size: .92rem; line-height: 1.65; }
+.miraAwardCopy .miraLink { font-size: .9rem; }
+@media (max-width: 960px) {
+  .miraAwardGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 820px) {
+  .miraFrame { width: calc(100% - 40px); }
+  .miraSetInner, .miraEditorial { grid-template-columns: 1fr; }
+  .miraSet img { aspect-ratio: 16/9; }
+}
+@media (max-width: 760px) {
+  .miraArtistTeaser, .miraBioOpening, .miraBioJourney .miraFrame { grid-template-columns: minmax(0, 1fr); }
+  .miraBioOpening figure { grid-row: 1; min-height: 0; aspect-ratio: 4/3; }
+  .miraBioLead { margin-top: 15px; }
+}
+@media (max-width: 680px) {
+  .miraOpening { min-height: 670px; align-items: end; }
+  .miraOpening > img { object-position: 68% 20%; }
+  .miraOpening::before { background: linear-gradient(0deg,#160f0ffb 10%,#1b1111ec 27%,#180f0f5e 57%,transparent 82%); }
+  .miraOpeningContent { padding-block: 280px 52px; }
+  .psStudio[data-studio="mira-live"] .miraOpening h1 { font-size: clamp(5.6rem, 23vw, 8rem); }
+  .miraOpening h1 span { margin-top: 12px; }
+  .miraActions { margin-top: 15px; }
+  .miraWorks, .miraClosing .miraFrame { grid-template-columns: minmax(0, 1fr); }
+  .miraWorks > li:first-child { grid-row: auto; }
+  .miraWorks > li:first-child a { min-height: 290px; }
+  .miraDisciplines { grid-template-columns: minmax(0, 1fr); }
+  .miraSampleSet ol { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .miraWorks a > img { transition: none; }
+  .miraWorks a:hover > img { transform: none; }
+}

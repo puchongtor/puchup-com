@@ -8,6 +8,7 @@ import { allGuideSlugs } from "@/lib/guides/catalog";
 import { allDemoSlugs } from "@/lib/project-one/slugs";
 import { industryPages } from "./ProjectONE/_industry/content";
 import { site } from "@/lib/site";
+import { industryDesignPages, industryDesignHref } from "@/lib/industry-web-design";
 
 export const dynamic = "force-static";
 
@@ -57,6 +58,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ];
   });
   return [
+    ...industryDesignPages.map(([slug]) => ({ url: site.url + industryDesignHref(slug) })),
     ...[...core, ...industries, ...demos, ...cases, ...guides].map((path) => ({ url: `${site.url}/${path}`, lastModified: new Date() })),
     ...[...cranePaths, ...corporatePaths, ...companyPaths].map(path => ({ url: site.url + path })),
   ];

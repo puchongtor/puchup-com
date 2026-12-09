@@ -8,6 +8,7 @@ import { findNiche } from "@/lib/corporate-demo/catalog";
 import { demoHref, flagshipSites } from "@/lib/corporate-demo/collection";
 import { companyImage } from "@/lib/corporate-demo/demo";
 import { homeWebsiteExamples } from "@/lib/home-website-examples";
+import { industryDesignPages, industryDesignHref } from "@/lib/industry-web-design";
 import { featuredPlusExamples } from "@/lib/project-one/plus-examples";
 import { catalogProducts } from "@/lib/site";
 import { realWorks } from "@/lib/works";
@@ -109,6 +110,16 @@ export function HomeFallback() {
                 </Link>
               ))}
             </nav>
+          </section>
+          <section aria-labelledby="industry-web-design" className="mt-6 rounded-xl border border-[#d9cbb7] bg-[#fcfaf6] p-4 sm:p-6">
+            <h2 id="industry-web-design" className={`${thaiHeading.className} text-xl text-navy`}>รับออกแบบเว็บไซต์เฉพาะธุรกิจ</h2>
+            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+              {industryDesignPages.map(([slug, page]) => <li key={slug}>
+                <Link href={industryDesignHref(slug)} className="flex items-center justify-between gap-2 rounded-lg border border-[#e0d5c3] px-3 py-3 font-semibold text-navy hover:bg-[#f2e9d9]">
+                  {page.short}<span aria-hidden>↗</span>
+                </Link>
+              </li>)}
+            </ul>
           </section>
         </div>
       </section>

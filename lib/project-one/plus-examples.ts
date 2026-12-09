@@ -41,4 +41,18 @@ export const featuredPlusExamples = [
     image: "/arin-legal/assets/portrait.webp",
     href: "/arin-legal/",
   },
+  {
+    name: "MIRA Live Studio",
+    type: "เว็บไซต์นักดนตรีและวงดนตรี",
+    description: "ดูผลงานการแสดง เครื่องดนตรี รูปแบบวง และเตรียมบรีฟงานแต่งหรืองานองค์กร",
+    image: "/mira-live/assets/hero.webp",
+    href: "/mira-live/",
+  },
+  {
+    name: "ครูศศิ",
+    type: "เว็บไซต์ไลฟ์โค้ชและนักบรรยาย",
+    description: "ดูคอร์สพัฒนาตนเอง แฟ้มผลงานเวที บทความ และทดลองวางแผนหัวข้ออบรม",
+    image: "/nara-coach/assets/hero.webp",
+    href: "/nara-coach/",
+  },
 ] as const;

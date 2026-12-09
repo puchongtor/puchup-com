@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowUpRight, BedDouble, BookOpen, BriefcaseBusiness, CarFront, Dumbbell, Factory, HeartPulse, House, PawPrint, Scale, Search, ShoppingBag, Utensils, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, BedDouble, BookOpen, BriefcaseBusiness, CarFront, Dumbbell, Factory, HeartPulse, House, Mic2, Music2, PawPrint, Scale, Search, ShoppingBag, Utensils, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { searchWebsites, type WebsiteExample } from "@/lib/website-search";
@@ -22,6 +22,8 @@ const categoryIcons: Record<WebsiteCategory, LucideIcon> = {
   industrial: Factory,
   professional: BriefcaseBusiness,
   legal: Scale,
+  music: Music2,
+  coaching: Mic2,
   education: BookOpen,
 };
 
