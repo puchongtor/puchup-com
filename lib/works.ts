@@ -105,4 +105,26 @@ export const realWorks: RealWork[] = [
     focus: ["ตำนานและปาง", "ศิลปะ", "ปฏิทินวันสำคัญ", "เทวสถาน"],
     image: "/images/works/ganesora-homepage.webp",
   },
+  {
+    id: "yasawanlaw",
+    name: "สำนักงานกฎหมายยศวันต์",
+    nameTh: "สำนักงานกฎหมายและศูนย์การเรียนรู้ · ดอนเมือง",
+    url: "https://yasawanlaw.vercel.app/",
+    category: "Legal · Knowledge Center",
+    summary:
+      "เว็บไซต์สำนักงานกฎหมายในดอนเมือง รวมบริการกฎหมาย ทีมงาน แผนที่สำนักงาน และบทความแยกตามเรื่อง พร้อมนัดปรึกษาทาง LINE",
+    focus: ["บริการกฎหมาย", "ศูนย์ความรู้", "เว็บสองภาษา", "นัดปรึกษาทาง LINE"],
+    image: "/images/works/yasawanlaw-homepage.webp",
+  },
+  {
+    id: "baannokkamin",
+    name: "บ้านนกขมิ้น ซีไซด์ หัวหิน",
+    nameTh: "ที่พักใกล้หาดเขาเต่า · หัวหิน",
+    url: "https://baannokkamin.vercel.app/",
+    category: "Hospitality · Room Inquiries",
+    summary:
+      "เว็บไซต์ที่พักใกล้หาดเขาเต่า มีภาพและรายละเอียดห้องพัก ราคา รีวิว และคู่มือเที่ยวหัวหิน พร้อมปุ่มเช็กห้องว่างทาง LINE",
+    focus: ["รายละเอียดห้องพัก", "ราคาและรีวิว", "คู่มือเที่ยวหัวหิน", "เช็กห้องว่างทาง LINE"],
+    image: "/images/works/baannokkamin-homepage.webp",
+  },
 ];
