@@ -9,6 +9,9 @@ import {
   type CaseBlock,
 } from "@/lib/case-stories";
 import { site } from "@/lib/site";
+import DentalDecemberReport from "./DentalDecemberReport";
+import SeasideLaunchReport from "./SeasideLaunchReport";
+import AdvanceProDecemberReport from "./AdvanceProDecemberReport";
 
 export const dynamicParams = false;
 
@@ -75,6 +78,15 @@ export default async function CaseStoryPage({ params }: Props) {
   const { slug } = await params;
   const story = getCaseStory(slug);
   if (!story) notFound();
+  if (story.slug === "baandental-local-seo-december-2026") {
+    return <DentalDecemberReport story={story} />;
+  }
+  if (story.slug === "baannokkamin-seaside-launch-inquiry") {
+    return <SeasideLaunchReport story={story} />;
+  }
+  if (story.slug === "advancepro-search-and-sales-december-2026") {
+    return <AdvanceProDecemberReport story={story} />;
+  }
 
   const series = getSeriesStories(story.seriesKey);
   const otherChapters = series.filter((s) => s.slug !== story.slug);
@@ -121,6 +133,18 @@ export default async function CaseStoryPage({ params }: Props) {
       </div>
 
       <div className="mx-auto max-w-6xl px-5 py-10 sm:px-6 md:px-8 lg:px-8">
+        {story.slug === "advancepro-launch-product-keywords" && (
+          <Link href="/showcase/results/advancepro-search-and-sales-december-2026/" className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-4 text-ink">
+            <span><strong>รายงานอัปเดต 23 ธ.ค. 2569</strong><span className="mt-1 block text-sm">272 คลิกจาก Google · ผู้ติดต่อ 63 คนตามยอดที่ทีมแจ้ง</span></span>
+            <span className="font-semibold">อ่านรายงานล่าสุด →</span>
+          </Link>
+        )}
+        {story.slug === "baandental-local-seo-first-week" && (
+          <Link href="/showcase/results/baandental-local-seo-december-2026/" className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#dbc294] bg-[#faf2e1] px-5 py-4 text-ink">
+            <span><strong>รายงานล่าสุด 23 ธ.ค. 2569</strong><span className="mt-1 block text-sm">ติดตามผล 41 วัน · ผู้ติดต่อผ่าน LINE OA 48 คน · ไม่ได้ลงโฆษณา</span></span>
+            <span className="font-semibold">อ่านรายงานฉบับเต็ม →</span>
+          </Link>
+        )}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {story.stats.map((stat) => (
             <div
