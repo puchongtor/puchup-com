@@ -109,7 +109,7 @@ export const realWorks: RealWork[] = [
     id: "yasawanlaw",
     name: "สำนักงานกฎหมายยศวันต์",
     nameTh: "สำนักงานกฎหมายและศูนย์การเรียนรู้ · ดอนเมือง",
-    url: "https://yasawanlaw.vercel.app/",
+    url: "https://yosawanlaw.com/",
     category: "Legal · Knowledge Center",
     summary:
       "เว็บไซต์สำนักงานกฎหมายในดอนเมือง รวมบริการกฎหมาย ทีมงาน แผนที่สำนักงาน และบทความแยกตามเรื่อง พร้อมนัดปรึกษาทาง LINE",
@@ -120,7 +120,7 @@ export const realWorks: RealWork[] = [
     id: "baannokkamin",
     name: "บ้านนกขมิ้น ซีไซด์ หัวหิน",
     nameTh: "ที่พักใกล้หาดเขาเต่า · หัวหิน",
-    url: "https://baannokkamin.vercel.app/",
+    url: "https://baannokkaminseaside.com/",
     category: "Hospitality · Room Inquiries",
     summary:
       "เว็บไซต์ที่พักใกล้หาดเขาเต่า มีภาพและรายละเอียดห้องพัก ราคา รีวิว และคู่มือเที่ยวหัวหิน พร้อมปุ่มเช็กห้องว่างทาง LINE",
